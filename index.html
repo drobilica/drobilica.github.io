@@ -95,8 +95,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-1TBrFv7X.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-OEDVip_L.css">
+    <script type="module" crossorigin src="/assets/index-Bs_klkfh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dazl003B.css">
   </head>
   <body data-display="terminal">
     <div class="backdrop" aria-hidden="true">
@@ -104,6 +104,7 @@
       <div class="atlas">
         <canvas width="1440" height="900"></canvas><span>BEG</span>
       </div>
+      <canvas class="snow"></canvas>
       <canvas class="scan"></canvas>
       <div class="glass"></div>
       <div class="case">
@@ -190,8 +191,7 @@
         <button
           type="button"
           class="scope"
-          tabindex="-1"
-          aria-label="Launch lunar lander"
+          aria-label="Lunar lander. W to thrust, A and D to turn. E or F to eject. With the dome open, W or Up to exit, Shift to launch. Walk back or descend onto the cabin to board. A and D walk. Tap W or Up to hop, hold to boost. Tap left or right to steer, center to thrust."
         >
           <canvas aria-hidden="true"></canvas>
           <svg
@@ -201,17 +201,117 @@
             aria-hidden="true"
           >
             <g id="stars" opacity=".6"></g>
-            <g id="ground"></g>
-            <ellipse id="shadow" rx="22" ry="3" stroke="none" fill="#000" />
-            <g id="prediction" stroke-width="2">
+            <g id="surface-view">
+              <g id="ground"></g>
+              <path id="shadow" stroke="#000" stroke-width="4" />
               <path
-                d="M-6 -10L0 -4L6 -10M0 -17V-40"
-                stroke-dasharray="17 4 3 4 3 4"
+                id="gravel"
+                fill="currentColor"
+                stroke="none"
+                opacity=".66"
               />
-            </g>
-            <g id="impact" stroke="currentColor" stroke-width="2">
-              <path d="M-20 0l8 -6 5 4 5 -9 5 9 11 -5 6 7M-30 -1h6m48 0h7" />
-              <g id="fragments"></g>
+              <path id="dust" opacity=".72" />
+              <g id="prediction" stroke-width="2">
+                <path
+                  d="M-6 -10L0 -4L6 -10M0 -17V-40"
+                  stroke-dasharray="17 4 3 4 3 4"
+                />
+              </g>
+              <g id="fragments" stroke-width="2"></g>
+              <g id="lander" stroke-width="2" transform="translate(167 132)">
+                <g class="jet" stroke="none" fill="currentColor">
+                  <path d="M-6 10L0 34L6 10Z" opacity=".4" />
+                  <path d="M-3 10L0 25L3 10Z" />
+                </g>
+                <g id="rcs" fill="currentColor" stroke="none">
+                  <path d="M-11 -9h-10l10 3ZM14 1h9l-9 3Z" />
+                </g>
+                <g id="left-arm" data-part="-14 9 6">
+                  <path d="M-10 2L-19 18H-24M-19 18H-14" />
+                  <path stroke-width="1" d="M-16 13l10 -9" />
+                </g>
+                <g id="right-arm" data-part="14 9 6">
+                  <path d="M10 2L19 18H24M19 18H14" />
+                  <path stroke-width="1" d="M16 13L6 4" />
+                </g>
+                <g data-part="0 8 5">
+                  <path fill="#020706" d="M-5 4L-8 11H8L5 4Z" />
+                  <path stroke-width="1" d="M-6 8H6" />
+                </g>
+                <g id="hatch">
+                  <path data-part="-6 -18 4" d="M-6 -13V-24h-3" />
+                  <path
+                    data-part="11 -18 3"
+                    stroke-width="1"
+                    d="M7 -13l5 -7m-4 -2q2 6 7 5"
+                  />
+                  <g id="dome" data-part="0 -8 9">
+                    <path fill="#020706" d="M-11 0V-9L-5 -16H5L11 -9V0Z" />
+                    <path stroke-width="1" d="M-9 -7V-9L-6 -12M9 -7V-9L6 -12" />
+                    <g
+                      class="cracks"
+                      stroke-width=".95"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        pathLength="1"
+                        d="M-4 -16L-2 -12 -4 -10 -1 -8M-4 -10L-9 -11"
+                      />
+                      <path
+                        pathLength="1"
+                        d="M-1 -8L2 -10 5 -7 11 -9M2 -10L1 -13 4 -16M-1 -8L-4 -5 -11 -6"
+                      />
+                      <path
+                        pathLength="1"
+                        d="M-1 -8L1 -5 -1 0M1 -5L6 -4 8 0M-4 -5L-6 -2 -5 0M5 -7L8 -5 11 -5"
+                      />
+                    </g>
+                    <g visibility="hidden">
+                      <path
+                        data-shard="-6 -10 4"
+                        fill="#020706"
+                        d="M-11 -6V-9L-5 -16H-4L-2 -12 -4 -10 -1 -8 -4 -5Z"
+                      />
+                      <path
+                        data-shard="2 -13 4"
+                        fill="#020706"
+                        d="M-4 -16H5L11 -9 5 -7 2 -10 -1 -8 -4 -10 -2 -12Z"
+                      />
+                      <path
+                        data-shard="-6 -3 4"
+                        fill="#020706"
+                        d="M-11 -6L-4 -5 -1 -8 1 -5 -1 0H-11Z"
+                      />
+                      <path
+                        data-shard="6 -4 4"
+                        fill="#020706"
+                        d="M-1 -8L2 -10 5 -7 11 -9V0H-1L1 -5Z"
+                      />
+                    </g>
+                  </g>
+                </g>
+                <g data-part="0 2 4">
+                  <g data-shard="-8 2 5">
+                    <path fill="currentColor" d="M-15 -1H1L-1 5H-15Z" />
+                    <path
+                      stroke="#020706"
+                      stroke-width="1"
+                      d="M-12 0v4m3 -4v4m3 -4v4"
+                    />
+                  </g>
+                  <g data-shard="8 2 5">
+                    <path fill="currentColor" d="M1 -1H15V5H-1Z" />
+                    <path
+                      stroke="#020706"
+                      stroke-width="1"
+                      d="M6 0v4m3 -4v4m3 -4v4"
+                    />
+                  </g>
+                </g>
+                <path id="vent" stroke-width="1.15" opacity=".85" />
+              </g>
+              <path id="spray" stroke-width="1.15" opacity=".8" />
+              <g class="pilot-mount"></g>
             </g>
             <g
               fill="currentColor"
@@ -220,65 +320,21 @@
               letter-spacing="1"
             >
               <g class="instruments">
-                <text x="26" y="34">
-                  BASIN /
-                  <tspan id="leg">01</tspan>
-                  OF 05
-                </text>
+                <text x="26" y="34" id="mode">Free flight</text>
                 <text x="310" y="34" text-anchor="middle" id="pitch"></text>
-                <text x="574" y="34" text-anchor="end" id="points"></text>
+                <text x="574" y="34" text-anchor="end" id="target"></text>
               </g>
               <text x="26" y="68" id="telemetry"></text>
               <text x="310" y="68" text-anchor="middle" id="altitude"></text>
               <text x="574" y="68" text-anchor="end" id="fuel"></text>
-              <text x="26" y="457" id="target"></text>
-              <path d="M370 451H574" stroke="currentColor" opacity=".45" />
-              <path
-                id="progress"
-                d="M0 446V456"
-                stroke="currentColor"
-                stroke-width="4"
-              />
-            </g>
-            <g id="lander" stroke-width="2" transform="translate(167 132)">
-              <g class="jet" stroke="none" fill="currentColor">
-                <path d="M-6 10L0 34L6 10Z" opacity=".4" />
-                <path d="M-3 10L0 25L3 10Z" />
+              <g id="supplies" font-size="14">
+                <text x="26" y="96" id="cabin-air"></text>
+                <text x="310" y="96" text-anchor="middle" id="suit-air"></text>
+                <text x="574" y="96" text-anchor="end" id="pack"></text>
               </g>
-              <path
-                d="M-10 2L-19 18H-24M-19 18H-14M10 2L19 18H24M19 18H14M-6 -13V-24h-3"
-              />
-              <path
-                stroke-width="1"
-                d="M-16 13l10 -9M16 13L6 4M7 -13l5 -7m-4 -2q2 6 7 5"
-              />
-              <path
-                fill="#020706"
-                d="M-11 0V-9L-5 -16H5L11 -9V0ZM-5 4L-8 11H8L5 4Z"
-              />
-              <path fill="currentColor" d="M-15 -1H15V5H-15Z" />
-              <path
-                stroke-width="1"
-                fill="currentColor"
-                d="M-7 -6V-9L-2 -12V-6ZM7 -6V-9L2 -12V-6Z"
-              />
-              <path
-                stroke="#020706"
-                stroke-width="1"
-                d="M-12 0v4m3 -4v4m3 -4v4M6 0v4m3 -4v4m3 -4v4"
-              />
             </g>
           </svg>
         </button>
-        <div class="panel">
-          <button type="button" class="start">▷ Launch</button>
-          <span role="status">Click scene or press Enter</span>
-          <div class="steer" hidden>
-            <button aria-label="Rotate left" data-key="ArrowLeft">↶</button>
-            <button aria-label="Thrust" data-key="ArrowUp">↑</button>
-            <button aria-label="Rotate right" data-key="ArrowRight">↷</button>
-          </div>
-        </div>
       </section>
     </main>
     <footer hidden>
