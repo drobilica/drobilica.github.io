@@ -95,8 +95,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-BjoJW2IH.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dv9ke06z.css">
+    <script type="module" crossorigin src="/assets/index-DZAN8d3W.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-3_RxOL6-.css">
   </head>
   <body data-display="terminal">
     <div class="backdrop" aria-hidden="true">
@@ -191,7 +191,7 @@
         <button
           type="button"
           class="scope"
-          aria-label="Lunar lander. W to thrust, A and D to turn. E or F to eject. With the dome open, W or Up to exit, Shift to launch. Walk back or descend onto the cabin to board. A and D walk. Tap W or Up to hop, hold to boost. Tap left or right to steer, center to thrust."
+          aria-label="Lunar lander. Double-click to expand the game in this tab or restore its size. W to thrust, A and D to turn. F for emergency escape. E to exit when landed, board nearby, or use a pad computer. A and D walk or drive. W brakes a rover or bike. Tap W or Up to hop, hold to boost. Tap left or right to steer, center to thrust."
         >
           <canvas aria-hidden="true"></canvas>
           <svg
@@ -200,7 +200,79 @@
             stroke="currentColor"
             aria-hidden="true"
           >
+            <defs>
+              <linearGradient id="projector-light" x2="0" y2="1">
+                <stop stop-color="currentColor" stop-opacity="0" />
+                <stop offset="1" stop-color="currentColor" stop-opacity=".48" />
+              </linearGradient>
+              <g id="terminal-art" fill="#020706" stroke-linejoin="round">
+                <path d="M-7 0V-2L-3 -4V-13H3V-4L6 -2V0Z" />
+                <path d="M-8 -12V-23L-6 -25H6L8 -23V-12L6 -10H-9L-11 -12Z" />
+                <path
+                  stroke-width=".6"
+                  d="M-6 -22H6V-15H-6ZM-8 -12H1M-2 -5H2M-2 -7H2"
+                />
+                <path
+                  stroke-width="1.1"
+                  d="M-4 -20L-2 -18.5L-4 -17M0 -17H3M3 -12H5"
+                />
+                <path
+                  d="M-4 -25L-10 -40H10L4 -25Z"
+                  stroke="none"
+                  fill="url(#projector-light)"
+                />
+                <ellipse
+                  cy="-25.6"
+                  rx="4.4"
+                  ry=".9"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path
+                  fill="none"
+                  stroke-width=".8"
+                  d="M-4 -32V-35L-2 -38H2L4 -35V-32ZM-2 -32L-6 -29H-8M2 -32L6 -29H8M-1 -32L-2 -30H2L1 -32M-2 -36H2"
+                />
+              </g>
+              <g id="fuel-art" fill="#020706" stroke-linejoin="round">
+                <path
+                  d="M-19 0V-25Q-19 -33 -12 -33T-5 -25V0ZM-19 -23H-5M-19 -7H-5"
+                />
+                <path
+                  d="M-12 -20L-16 -14H-13V-10L-8 -17H-12Z"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path
+                  d="M-5 -6H-2V-21H7V0H-2V-6M-1 -18H6V-14H-1M7 -16Q12 -16 12 -9T15 -2V-15L12 -18"
+                />
+                <path d="M-21 0H10M-15 -34H-9M0 -11H4" stroke-width="2" />
+              </g>
+              <g id="garage-art" fill="#020706" stroke-linejoin="round">
+                <path d="M-30 0V-24L-23 -31H6L13 -24V0ZM-25 0V-20H8V0" />
+                <path
+                  d="M-25 -16H8M-25 -12H8M-25 -8H8M-25 -4H8M-23 -24H-17M-1 -24H6"
+                  stroke-width=".65"
+                />
+                <path d="M-9 -23V-29M-12 -26H-6" stroke-width="2" />
+                <path
+                  d="M-33 0H15M-27 -21H10M-28 -6V-3M11 -6V-3"
+                  stroke-width="2"
+                />
+              </g>
+            </defs>
             <g id="stars" opacity=".6"></g>
+            <g id="meteor" opacity="0" stroke="none">
+              <defs>
+                <linearGradient id="meteor-light">
+                  <stop stop-color="currentColor" stop-opacity="0" />
+                  <stop offset="1" stop-color="currentColor" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#meteor-light)" d="M-84 0L0 -.82V.82Z" />
+              <circle r="1.35" fill="currentColor" />
+              <circle r="3.5" fill="currentColor" opacity=".17" />
+            </g>
             <g id="surface-view">
               <g id="ground"></g>
               <path id="shadow" stroke="#000" stroke-width="4" />
@@ -234,7 +306,7 @@
                   <path d="M10 2L19 18H24M19 18H14" />
                   <path stroke-width="1" d="M16 13L6 4" />
                 </g>
-                <g data-part="0 8 5">
+                <g class="engine-mount" data-part="0 8 5">
                   <path fill="#020706" d="M-5 4L-8 11H8L5 4Z" />
                   <path stroke-width="1" d="M-6 8H6" />
                 </g>
@@ -290,7 +362,8 @@
                     </g>
                   </g>
                 </g>
-                <g data-part="0 2 4">
+                <g class="cabin-seat"></g>
+                <g class="deck" data-part="0 2 4">
                   <g data-shard="-8 2 5">
                     <path fill="currentColor" d="M-15 -1H1L-1 5H-15Z" />
                     <path
@@ -310,10 +383,52 @@
                 </g>
                 <path id="vent" stroke-width="1.15" opacity=".85" />
               </g>
+              <g id="entry-shield" visibility="hidden">
+                <defs>
+                  <radialGradient id="shield-glass" cx=".48" cy=".43" r=".57">
+                    <stop
+                      offset=".45"
+                      stop-color="currentColor"
+                      stop-opacity="0"
+                    />
+                    <stop
+                      offset=".9"
+                      stop-color="currentColor"
+                      stop-opacity=".16"
+                    />
+                    <stop
+                      offset="1"
+                      stop-color="currentColor"
+                      stop-opacity=".58"
+                    />
+                  </radialGradient>
+                  <linearGradient id="entry-trail" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity="0" />
+                    <stop
+                      offset="1"
+                      stop-color="currentColor"
+                      stop-opacity=".25"
+                    />
+                  </linearGradient>
+                </defs>
+                <path
+                  stroke="none"
+                  fill="url(#entry-trail)"
+                  d="M-30 0L-18 -86L-11 -28H11L20 -103L30 0Q0 -48 -30 0"
+                />
+                <circle r="30" fill="url(#shield-glass)" stroke-width="1.1" />
+                <path
+                  d="M-23 -12Q-20 -20 -10 -24M-7 -25L-4 -26"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path d="M-29 9Q0 57 29 9" stroke-width="2.4" opacity=".8" />
+              </g>
               <path id="spray" stroke-width="1.15" opacity=".8" />
               <g class="pilot-mount"></g>
             </g>
             <g
+              id="hud"
               fill="currentColor"
               stroke="none"
               font-size="16"
@@ -335,6 +450,21 @@
             </g>
           </svg>
         </button>
+        <button class="terminal-start" type="button">Start at terminal</button>
+        <button
+          class="context-action"
+          type="button"
+          aria-keyshortcuts="E"
+          hidden
+        >
+          <kbd>E</kbd> <span></span>
+        </button>
+        <div
+          class="computer"
+          role="dialog"
+          aria-label="Planetfall terminal"
+          hidden
+        ></div>
       </section>
     </main>
     <footer hidden>
